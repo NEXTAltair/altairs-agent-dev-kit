@@ -151,8 +151,15 @@ cd "$WORKTREE_DIR/$NAME"
 
 - 同じ起点 commit から候補ごとにブランチを切る (`experiment/issue-<n>-<slug>`)。1 つの worktree で切り替えて測らない。
 - 各 worktree で同じ検査コマンド・同じ測定手順を実行し、数値と測定条件を Issue / PR に残す。
-- 採用する候補だけを PR にして merge する。落選した候補は計測結果を記録してから Phase 6 の手順で worktree とブランチを削除する。
+- 採用する候補だけを PR にして merge する。落選した候補は下の「落選案の破棄」で片付ける。
 - 旧実装の方が性能・保守性で優れていれば採用を巻き戻す。利用者に選ばせない。
+
+落選案の破棄 (未 merge ブランチは Phase 6 の `git branch -d` では消せない):
+
+1. 計測結果 (数値と測定条件) と落選理由を Issue / PR に記録したことを確認する。
+2. 候補の worktree を削除する: `git worktree remove "$WORKTREE_PATH"`。未コミット変更で拒否されたら中身を確認し、
+   捨ててよい場合だけ `--force`。
+3. 未 merge のブランチを明示的に削除する: `git branch -D "$BRANCH"` (`-d` は merge 済み専用で失敗する)。
 
 ## Phase 5: Hand Off to PR
 

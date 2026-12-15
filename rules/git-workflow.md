@@ -77,7 +77,8 @@ git worktree add "$WORKTREE_DIR/issue-123" -b fix/issue-123 origin/main
 - 候補は同じ起点 commit (`origin/main`) から切り、名前で区別する (`experiment/issue-123-a` / `experiment/issue-123-b`)。
   1 つの worktree で案を切り替えて測らない (依存環境や生成物が混ざる)。
 - 各 worktree で同じ検査コマンドと測定手順を実行し、数値と測定条件を Issue か PR に残す。
-- 採用する案だけを PR にして merge する。落選案は計測結果を記録した後に worktree とブランチを削除し、merge しない。
+- 採用する案だけを PR にして merge する。落選案は計測結果を記録した後に worktree とブランチを削除する
+  (未 merge のブランチは `git branch -d` では消せないので `git branch -D` で明示的に削除する)。merge しない。
 - 旧実装の方が性能または保守性で優れる場合は採用を巻き戻す。利用者に確認しない。
 
 ### 配置先
