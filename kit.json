@@ -78,7 +78,7 @@
       "profile": "core",
       "scope": "global",
       "activation": "always",
-      "description": "設計・バグ対応・ツール選定など「どう解くか」を決める場面の姿勢"
+      "description": "設計・バグ対応・ツール選定など「どう解くか」を決める場面の姿勢。可逆な判断は自分で決め、複数案は実装して測って選ぶ"
     },
     "unknowns-discovery": {
       "profile": "core",

@@ -144,6 +144,16 @@ cd "$WORKTREE_DIR/$NAME"
 - 依存環境を共有するスタックでは、依存の追加が要る worker はリードに依頼し、リードが共有 checkout で
   直列に行う。worktree ごとに環境を持つスタックでも、lockfile の変更は 1 worker に寄せる (merge で衝突する)。
 
+### 複数案を実装して比較するとき
+
+設計案を複数実装して性能・保守性を比べる場合も、候補ごとに worktree を分ける
+(判断の原則は [rules/problem-solving.md](../../rules/problem-solving.md))。
+
+- 同じ起点 commit から候補ごとにブランチを切る (`experiment/issue-<n>-<slug>`)。1 つの worktree で切り替えて測らない。
+- 各 worktree で同じ検査コマンド・同じ測定手順を実行し、数値と測定条件を Issue / PR に残す。
+- 採用する候補だけを PR にして merge する。落選した候補は計測結果を記録してから Phase 6 の手順で worktree とブランチを削除する。
+- 旧実装の方が性能・保守性で優れていれば採用を巻き戻す。利用者に選ばせない。
+
 ## Phase 5: Hand Off to PR
 
 worktree 内で実装と検証が終わったら:
