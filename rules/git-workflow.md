@@ -62,12 +62,24 @@ git worktree add "$WORKTREE_DIR/issue-123" -b fix/issue-123 origin/main
 ### メインブランチでの直接作業禁止(アプリコード作業)
 - アプリコードの Issue解決・機能開発は必ず専用ブランチ(かつ worktree)で行う
 - ブランチ命名: `fix/issue-{番号}`, `feat/issue-{番号}`, `refactor/issue-{番号}`
+- 複数案を比較するときの候補ブランチ: `experiment/issue-{番号}-{slug}` (採用しない案も含む)
 
 ### ブランチ作成タイミング
 - Issueやタスクの実装開始時に作成
 - アプリコードに触れる変更は、単純なtypo修正や1行変更でも原則ブランチを切る(docs/tooling chore は例外節に従い不要)
 
 ## ワークツリー運用
+
+### 複数案を比較するとき
+
+複数の設計案を実装して性能・保守性を測る場合も、候補ごとに専用 worktree とブランチを使う ([problem-solving.md](problem-solving.md))。
+
+- 候補は同じ起点 commit (`origin/main`) から切り、名前で区別する (`experiment/issue-123-a` / `experiment/issue-123-b`)。
+  1 つの worktree で案を切り替えて測らない (依存環境や生成物が混ざる)。
+- 各 worktree で同じ検査コマンドと測定手順を実行し、数値と測定条件を Issue か PR に残す。
+- 採用する案だけを PR にして merge する。落選案は計測結果を記録した後に worktree とブランチを削除する
+  (未 merge のブランチは `git branch -d` では消せないので `git branch -D` で明示的に削除する)。merge しない。
+- 旧実装の方が性能または保守性で優れる場合は採用を巻き戻す。利用者に確認しない。
 
 ### 配置先
 - 共有 checkout の `.agent-kit/worktree.json` に `directory` があればその値を配置先に使う。設定がない場合は `.agents/worktree/` を使う。以下の例ではその値を `WORKTREE_DIR` に設定済みとする。
