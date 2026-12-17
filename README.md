@@ -26,14 +26,14 @@ AI エージェント向けの開発標準 (skills / rules / hooks / agents) を
 **Windows (PowerShell)**:
 
 ```powershell
-git clone --branch v0.7.2 --depth 1 https://github.com/NEXTAltair/altairs-agent-dev-kit.git
+git clone --branch v0.7.3 --depth 1 https://github.com/NEXTAltair/altairs-agent-dev-kit.git
 cd altairs-agent-dev-kit
 ```
 
 **macOS / Linux**:
 
 ```bash
-git clone --branch v0.7.2 --depth 1 https://github.com/NEXTAltair/altairs-agent-dev-kit.git
+git clone --branch v0.7.3 --depth 1 https://github.com/NEXTAltair/altairs-agent-dev-kit.git
 cd altairs-agent-dev-kit
 ```
 
