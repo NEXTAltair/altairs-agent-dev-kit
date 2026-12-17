@@ -114,6 +114,15 @@
       ],
       "description": "Python 実装の lint / 型チェック設定と lint 結果の扱い"
     },
+    "type-information": {
+      "profile": "python",
+      "scope": "project",
+      "activation": "glob",
+      "globs": [
+        "**/*.py"
+      ],
+      "description": "型情報の境界を閉じる。構造化データは型として定義し、外部ライブラリの型不足はスタブやラッパーで補い、型は推測より先に LSP / 型チェッカーから引く"
+    },
     "security": {
       "profile": "python",
       "scope": "project",

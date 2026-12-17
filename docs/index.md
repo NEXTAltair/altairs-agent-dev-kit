@@ -13,6 +13,7 @@
 * [ADR-0011: 4 ハーネス対応の導入 CLI と global / project の分類を持つ](decisions/0011-multi-harness-framework.md) — Claude Code / Codex に加えて Antigravity と OpenClaw へ導入できる agent_kit.py を追加し、部品を kit.json で profile と推奨 scope に分類する。OpenClaw 固有の定義は kit に持たない
 * [ADR-0012: Issue から merge までの流れを言語非依存の core にし、global に置く](decisions/0012-language-agnostic-delivery-flow.md) — Issue 起票・完了条件・worktree・PR レビュー対応・自動 merge の skills と git-workflow rule から Python/uv と特定ハーネスの前提を外し、通しの手順と起票の skill を足して global に分類した
 * [ADR-0013: 体験起点の依頼から可逆な設計判断を自律化し、複数案は実装して測って選ぶ](decisions/0013-experience-driven-autonomous-selection.md) — 利用者に設計案の選択を返さず、可逆な変更は自分で決め、複数案は worktree で実装して性能と保守性を測って選び、旧実装が優る変更は巻き戻す方針を追加した
+* [ADR-0014: Python の型情報の穴を型定義・スタブ・ラッパー・LSP で閉じる](decisions/0014-type-information-boundaries.md) — 辞書のままの戻り値と型のない外部ライブラリを型情報の穴として扱い、構造化データの型定義、スタブと型付きラッパー、推測より先に LSP / 型チェッカーから型を引く原則を追加した
 * [altairs-agent-dev-kit 設計書](superpowers/specs/2026-07-02-altairs-agent-dev-kit-design.md) — LoRAIro の開発標準を汎用化し独立リポジトリとして配布するための設計方針
 * [altairs-agent-dev-kit Implementation Plan](superpowers/plans/2026-07-02-altairs-agent-dev-kit.md) — skills / rules / hooks / agents / Codex 設定を汎用化し3経路で導入できる kit を構築する実装計画
 * [docs-freshness-audit skill 設計](superpowers/specs/2026-07-05-docs-freshness-audit-skill-design.md)

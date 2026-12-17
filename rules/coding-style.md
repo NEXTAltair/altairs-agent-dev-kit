@@ -74,6 +74,9 @@ ignore_errors = true
 follow_imports = "skip"
 ```
 
+`ignore_missing_imports = true` は型情報を持たない依存先を通す。そこから入る `Any` の閉じ込め方と、
+構造化データに型を付ける方針は [type-information.md](type-information.md)。
+
 ## lint 結果の扱い
 
 - commit 前に `uv run ruff check`、`uv run ruff format`、`uv run mypy` を通す。指摘が残った状態で commit しない。
